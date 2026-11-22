@@ -3,6 +3,7 @@ import estadoApiRoutes from "./api/routes/estado.routes.js"
 import usuariosApiRoutes from "./api/routes/usuarios.routes.js"
 import categoriasApiRoutes from "./api/routes/categorias.routes.js"
 import comandosApiRoutes from "./api/routes/comandos.routes.js"
+import publicosApiRoutes from "./api/routes/publicos.routes.js"
 import { cors } from "./middlewares/cors.js"
 
 if (!process.env.MONGODB_URI || !process.env.MONGODB_DB || !process.env.JWT_SECRET) {
@@ -20,5 +21,6 @@ app.use(estadoApiRoutes)
 app.use(usuariosApiRoutes)
 app.use(categoriasApiRoutes)
 app.use(comandosApiRoutes)
+app.use(publicosApiRoutes)
 
 app.listen(2026, () => console.log("Funcionando...."))

@@ -18,6 +18,9 @@ import NuevoComando from "./pages/comandos/NuevoComando.jsx"
 import EditarComando from "./pages/comandos/EditarComando.jsx"
 import EliminarComando from "./pages/comandos/EliminarComando.jsx"
 import MiCuenta from "./pages/cuenta/MiCuenta.jsx"
+import Explorar from "./pages/explorar/Explorar.jsx"
+import DetallePublico from "./pages/explorar/DetallePublico.jsx"
+import PerfilPublico from "./pages/explorar/PerfilPublico.jsx"
 import NotFound from "./pages/NotFound.jsx"
 import "./index.css"
 
@@ -65,6 +68,18 @@ const router = createBrowserRouter([
       {
         path: "cuenta",
         element: <ProtectedRoute element={<MiCuenta />} />,
+      },
+      {
+        path: "explorar",
+        element: <Explorar />,
+      },
+      {
+        path: "explorar/:id",
+        element: <DetallePublico />,
+      },
+      {
+        path: "u/:id",
+        element: <PerfilPublico />,
       },
       {
         path: "registro",

@@ -5,6 +5,7 @@ const camposComando = {
     instruccion: z.string().trim().min(1, "La instrucción es obligatoria"),
     descripcion: z.string().trim().min(1, "La descripción es obligatoria"),
     categoriaId: z.string().trim().regex(/^[a-f\d]{24}$/i, "La categoría no es válida"),
+    publico: z.boolean().default(false),
 }
 
 function queryVacioAUndefined(valor) {
@@ -29,4 +30,8 @@ export const consultarComandosSchema = z.object({
         queryVacioAUndefined,
         z.string().regex(/^[a-f\d]{24}$/i, "La categoría no es válida").optional(),
     ),
+})
+
+export const consultarComandosPublicosSchema = z.object({
+    titulo: z.preprocess(queryVacioAUndefined, z.string().optional()),
 })

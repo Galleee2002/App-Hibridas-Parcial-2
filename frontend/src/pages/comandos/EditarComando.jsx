@@ -29,6 +29,7 @@ export default function EditarComando() {
       instruccion: "",
       descripcion: "",
       categoriaId: "",
+      publico: false,
     },
   })
 
@@ -52,6 +53,7 @@ export default function EditarComando() {
           instruccion: comando.instruccion ?? "",
           descripcion: comando.descripcion ?? "",
           categoriaId: comando.categoriaId ?? "",
+          publico: Boolean(comando.publico),
         })
         setEstado("ready")
       } catch (error) {
@@ -196,6 +198,25 @@ export default function EditarComando() {
               {errors.categoriaId.message}
             </p>
           ) : null}
+        </div>
+
+        <div className="space-y-1">
+          <label
+            htmlFor="publico"
+            className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium"
+          >
+            <input
+              id="publico"
+              type="checkbox"
+              className="size-4 accent-primary"
+              {...register("publico")}
+            />
+            <span>Público</span>
+          </label>
+          <p className="text-xs text-muted-foreground">
+            Si está marcado, cualquier persona puede ver este comando en
+            Explorar y en tu perfil público.
+          </p>
         </div>
 
         {errorApi ? (

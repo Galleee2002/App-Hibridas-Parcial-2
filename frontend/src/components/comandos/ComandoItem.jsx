@@ -72,25 +72,17 @@ export default function ComandoItem({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-2">
                 <h2 className="text-sm font-medium">{comando.titulo}</h2>
-                <span className="inline-flex items-center gap-1 rounded-md bg-accent px-2 py-0.5 text-xs text-accent-foreground">
-                  <Folder className="size-3" aria-hidden="true" />
-                  {nombresCategorias[comando.categoriaId] || "—"}
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-accent px-2 py-0.5 text-xs text-accent-foreground">
+                    <Folder className="size-3" aria-hidden="true" />
+                    {nombresCategorias[comando.categoriaId] || "—"}
+                  </span>
+                  {comando.publico ? (
+                    <span className="text-xs text-muted-foreground">Público</span>
+                  ) : null}
+                </div>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handleCopiar(comando)}
-                >
-                  {copiado ? (
-                    <Check aria-hidden="true" />
-                  ) : (
-                    <Copy aria-hidden="true" />
-                  )}
-                  {copiado ? "Copiado" : "Copiar"}
-                </Button>
                 <Link
                   to={`/comandos/${comando.id}/editar`}
                   className={buttonVariants({ variant: "ghost", size: "sm" })}
@@ -111,7 +103,25 @@ export default function ComandoItem({
                 </Link>
               </div>
             </div>
-            <pre className="snippet">{comando.instruccion}</pre>
+            <div className="snippet flex items-start gap-2">
+              <pre className="m-0 min-w-0 flex-1 overflow-x-auto whitespace-pre-wrap font-[inherit] text-[inherit]">
+                {comando.instruccion}
+              </pre>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="shrink-0"
+                onClick={() => handleCopiar(comando)}
+              >
+                {copiado ? (
+                  <Check aria-hidden="true" />
+                ) : (
+                  <Copy aria-hidden="true" />
+                )}
+                {copiado ? "Copiado" : "Copiar"}
+              </Button>
+            </div>
             {comando.descripcion ? (
               <p className="text-sm text-muted-foreground">
                 {comando.descripcion}

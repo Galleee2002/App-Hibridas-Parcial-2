@@ -1,12 +1,12 @@
 # Roadmap — CommandHub MVP
 
 **Producto:** CommandHub (biblioteca personal de comandos)  
-**Estado general:** terminada  
+**Estado general:** MVP terminado; Parte 3 (post-MVP) terminada  
 **Fuentes de alcance:** [CONSIGNA-PARCIAL-2.md](./CONSIGNA-PARCIAL-2.md), [PRD.md](./PRD.md)  
 **Reglas de trabajo:** [AGENTS.md](../AGENTS.md)  
 **Diseño visual:** [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md)
 
-Este archivo es el único roadmap de ejecución del MVP. Primero se completan las etapas de la API. Después se suman las pantallas que las consumen. Completar y verificar una etapa antes de pasar a la siguiente. No saltar etapas ni ampliar el alcance sin indicación explícita. Actualizar el **estado** de cada etapa al cerrarla. Queda fuera del MVP lo listado en el PRD sección 10.
+Este archivo es el único roadmap de ejecución del MVP y de las ampliaciones post-MVP autorizadas. Primero se completan las etapas de la API. Después se suman las pantallas que las consumen. Completar y verificar una etapa antes de pasar a la siguiente. No saltar etapas ni ampliar el alcance sin indicación explícita. Actualizar el **estado** de cada etapa al cerrarla. Queda fuera del MVP lo listado en el PRD sección 10; la Parte 3 cubre el post-MVP de [PRD §10.1](./PRD.md).
 
 Prioridad del PRD (sección 12): acceso a cuenta → categorías → comandos → consulta → búsqueda y filtros → mejoras visuales / cierre.
 
@@ -34,13 +34,16 @@ Parte 2 — Frontend (pantallas de producto cuando el backend esté completo)
   1 Base React ──► 2 Registro e ingreso ──► 3 Categorías ──► 4 Comandos ──► 5 Mis comandos ──┐
                               │                                                              ├──► 7 Cierre
                               └──────────────────────────► 6 Mi cuenta ──────────────────────┘
+
+Parte 3 — Post-MVP (autorizado: PRD §10.1)
+  1 Backend públicos ──► 2 Frontend explorar / perfil / toggle
 ```
 
-La etapa 1 del frontend (base Vite) puede avanzar como andamiaje, sin vistas de producto. Las pantallas (etapas 2 a 7 del frontend) empiezan cuando la Parte 1 (backend) está completa.
+La etapa 1 del frontend (base Vite) puede avanzar como andamiaje, sin vistas de producto. Las pantallas (etapas 2 a 7 del frontend) empiezan cuando la Parte 1 (backend) está completa. La Parte 3 empieza solo tras autorización explícita y con el MVP cerrado.
 
 ## Siguiente paso
 
-El MVP está cerrado. No hay una etapa siguiente.
+Parte 3 (post-MVP) cerrada. No hay una etapa siguiente autorizada.
 
 Ajuste visual posterior (14/11/2026), pedido explícito del usuario: las pantallas muestran `fondo-circuitos.png`, la marca CommandHub, iconos de Lucide y micro-animaciones. No agrega funciones. El detalle está en [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md).
 
@@ -523,3 +526,74 @@ No se copian roles ni el criterio de sesión del ejemplo docente. El estilo visu
 
 - `pnpm --filter commandhub-frontend build` OK.
 - Flujo manual con el backend en `:2026`, en escritorio y a 390 px de ancho: la navegación no se desborda; el alta sin categoría muestra «Elegí una categoría»; copiar muestra «Copiado» o «No se pudo copiar»; la baja de un comando y de una categoría pide confirmación; Inicio, categorías, comandos y Mi cuenta abren con la sesión. El comando creado para esa prueba se eliminó.
+
+---
+
+## Parte 3 — Post-MVP (comandos públicos)
+
+Autorización explícita del usuario. Alcance: [PRD §10.1](./PRD.md).
+
+## Backend — Etapa 1 — Comandos públicos y biblioteca por autor
+
+| Campo | Valor |
+| --- | --- |
+| **Estado** | terminada |
+| **Objetivo** | Exponer comandos marcados como públicos y el perfil mínimo del autor sin JWT. |
+| **Requisito** | PRD §10.1. |
+| **Dependencia** | Parte 1 (backend MVP) completa. |
+
+**Alcance**
+
+- Campo `publico` (boolean, default `false`) en comandos; incluido en CRUD privado.
+- `GET /api/publicos/comandos` (query opcional `titulo`).
+- `GET /api/publicos/comandos/:id`.
+- `GET /api/publicos/usuarios/:id` → `{ id, nombre }`.
+- `GET /api/publicos/usuarios/:id/comandos`.
+- Respuestas públicas con `autor: { id, nombre }`; sin correo.
+
+**Hecho**
+
+- Schemas Zod, servicio privado y módulo `publicos` (routes/controller/service/middleware).
+- Montaje en `backend/main.js` sin `validateToken` en rutas públicas.
+
+**Criterios de terminado**
+
+- Sin token se listan y leen solo comandos públicos.
+- Comando no público → 404 en detalle público.
+- El dueño puede crear/actualizar con `publico`.
+
+**Verificación**
+
+- Backend en `:2026`: `GET /api/estado` OK; `GET /api/publicos/comandos` responde lista; id inexistente en detalle/perfil público → 404.
+
+---
+
+## Frontend — Etapa 2 — Explorar, perfil público y toggle
+
+| Campo | Valor |
+| --- | --- |
+| **Estado** | terminada |
+| **Objetivo** | Pantallas públicas y control de visibilidad en formularios privados. |
+| **Requisito** | PRD §10.1. |
+| **Dependencia** | Parte 3 — Backend Etapa 1. |
+
+**Alcance**
+
+- Rutas `/explorar`, `/explorar/:id`, `/u/:id` sin `ProtectedRoute`.
+- Link «Explorar» en el nav (con y sin sesión).
+- Toggle «Público» en crear/editar comando; indicador en listado privado.
+- Servicio y hooks para la API pública.
+
+**Hecho**
+
+- Páginas en `frontend/src/pages/explorar/`; `useApiPublicos`; checkbox en formularios; badge «Público» en listado privado; nav y logo sin sesión apuntan a explorar.
+
+**Criterios de terminado**
+
+- Visitante ve catálogo y comandos públicos de un autor.
+- Dueño marca/desmarca público desde el formulario.
+
+**Verificación**
+
+- `pnpm --filter commandhub-frontend build` OK.
+- Flujo manual pendiente del usuario: marcar un comando como público y verlo en `/explorar` y `/u/:id` sin sesión.

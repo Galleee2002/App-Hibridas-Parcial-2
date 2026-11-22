@@ -1,7 +1,7 @@
 # CommandHub — App Híbridas Parcial 2
 
 Biblioteca personal de comandos definida en `docs/CONSIGNA-PARCIAL-2.md` y `docs/PRD.md`.
-Cada persona registra una cuenta, organiza categorías y guarda, busca y copia sus propios comandos. La API REST y las pantallas del MVP ya están armadas.
+Cada persona registra una cuenta, organiza categorías y guarda, busca y copia sus propios comandos. La API REST y las pantallas del MVP ya están armadas. Post-MVP: se pueden marcar comandos como públicos y explorarlos sin iniciar sesión (`/explorar`, `/u/:id`).
 
 ## Entorno
 
@@ -32,12 +32,14 @@ No mezclar instalaciones de dependencias con npm o Yarn ni generar sus lockfiles
 
 React con `createBrowserRouter`, Context de sesión, Tailwind CSS 4 y los tokens de `frontend/src/styles/tokens.css`. El consumo de la API está en `frontend/src/services/` (`api.service.js` y hooks `useApi*`). Los formularios usan Zod y `react-hook-form`.
 
-Pantallas ya disponibles, con la sesión iniciada salvo registro, ingreso y salir:
+Pantallas ya disponibles. Con sesión: inicio, categorías, comandos y cuenta. Sin sesión: registro, ingreso, salir y explorar:
 
 - `/` — inicio privado
+- `/explorar`, `/explorar/:id` — catálogo y detalle de comandos públicos
+- `/u/:id` — perfil público (nombre) y comandos públicos del autor
 - `/registro`, `/ingreso`, `/salir`
 - `/categorias` y alta, edición y eliminación
-- `/comandos` — listado propio, búsqueda por título, filtro por categoría y copiar; alta, edición y eliminación
+- `/comandos` — listado propio, búsqueda por título, filtro por categoría y copiar; alta, edición y eliminación (incluye marcar como público)
 - `/cuenta` — ver nombre y correo; editar solo el nombre
 
 `VITE_API_URL` es opcional. Si no está definida, el cliente usa `http://localhost:2026`. La plantilla está en `frontend/.env.example`.
@@ -63,7 +65,11 @@ Endpoints actuales:
 - `GET /api/categorias` y `GET /api/categorias/:id`
 - `POST /api/categorias`, `PUT /api/categorias/:id`, `DELETE /api/categorias/:id` — no borra una categoría que todavía tiene comandos
 - `GET /api/comandos` — listado propio; acepta `titulo` y `categoriaId`
-- `GET /api/comandos/:id`, `POST /api/comandos`, `PUT /api/comandos/:id`, `DELETE /api/comandos/:id`
+- `GET /api/comandos/:id`, `POST /api/comandos`, `PUT /api/comandos/:id`, `DELETE /api/comandos/:id` — body de alta/edición incluye `publico` (boolean)
+- `GET /api/publicos/comandos` — catálogo público (sin JWT); acepta `titulo`
+- `GET /api/publicos/comandos/:id` — detalle público; 404 si no es público
+- `GET /api/publicos/usuarios/:id` — perfil público `{ id, nombre }`
+- `GET /api/publicos/usuarios/:id/comandos` — comandos públicos de ese autor
 
 Variables de entorno (archivo `backend/.env`, fuera del repositorio; plantilla en `backend/.env.example`). Ese archivo no se commitea: se entrega aparte, como pide la consigna.
 

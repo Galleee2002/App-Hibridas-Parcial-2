@@ -18,4 +18,5 @@ export const comandoSchema = z.object({
     .trim()
     .min(1, "Elegí una categoría")
     .regex(/^[a-f\d]{24}$/i, "La categoría no es válida"),
+  publico: z.boolean().default(false),
 })

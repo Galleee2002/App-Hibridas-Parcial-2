@@ -1,9 +1,9 @@
 # CommandHub — Product Requirements Document (PRD)
 
-**Versión:** 1.0  
-**Estado:** Definición inicial  
+**Versión:** 1.1  
+**Estado:** MVP cerrado; post-MVP de comandos públicos implementado  
 **Tipo de proyecto:** Aplicación web académica  
-**Alcance:** Producto mínimo viable (MVP)
+**Alcance:** Producto mínimo viable (MVP) + ampliación post-MVP autorizada
 
 ## 1. Resumen del producto
 
@@ -42,6 +42,7 @@ Cada registro representa un comando útil. Contiene:
 - **Comando:** instrucción que se desea guardar.
 - **Descripción:** explicación de lo que hace.
 - **Categoría:** grupo al que pertenece.
+- **Público (post-MVP):** indica si el comando es visible en la biblioteca pública y en el perfil del autor.
 
 ### Categorías
 Agrupan comandos por tecnología o temática, por ejemplo: Git, Linux, Docker o Windows. Contienen un nombre y, opcionalmente, una descripción breve.
@@ -112,7 +113,6 @@ La información de un comando se puede consultar desde el listado o en una vista
 
 - Ejecutar comandos dentro de la aplicación.
 - Integración con terminales, GitHub o servicios externos.
-- Biblioteca pública, perfiles públicos o contenido compartido.
 - Equipos, roles administrativos o colaboración entre usuarios.
 - Inteligencia artificial y generación automática de comandos.
 - Importación y exportación de archivos.
@@ -121,6 +121,25 @@ La información de un comando se puede consultar desde el listado o en una vista
 - Recuperación de contraseña por correo y notificaciones.
 
 Estas funciones no deben agregarse por iniciativa propia durante el desarrollo del MVP.
+
+## 10.1. Post-MVP autorizado — comandos públicos y biblioteca por autor
+
+Ampliación aprobada explícitamente fuera del MVP. El contenido privado sigue aislado por cuenta; solo los comandos marcados como públicos son visibles sin sesión.
+
+### Requisitos
+
+- El dueño puede marcar o desmarcar un comando como público al crearlo o editarlo.
+- Existe un catálogo público de comandos con `publico: true` (consulta y búsqueda por título sin autenticación).
+- Existe un perfil público mínimo por usuario (`id`, `nombre`) y el listado de sus comandos públicos.
+- Las respuestas públicas incluyen el autor como `{ id, nombre }`; nunca el correo ni la contraseña.
+- Un comando no público no aparece en listados públicos y responde 404 en el detalle público.
+- El CRUD privado de comandos y categorías no cambia: cada usuario sigue administrando solo lo suyo.
+
+### Vistas
+
+1. **Explorar:** catálogo público (accesible sin login).
+2. **Detalle público:** un comando público con enlace al autor.
+3. **Perfil público:** nombre del autor y sus comandos públicos.
 
 ## 11. Criterios de aceptación del producto
 

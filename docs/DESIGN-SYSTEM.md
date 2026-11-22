@@ -10,9 +10,9 @@ El isotipo del sitio es el archivo que aportó el usuario. Vive en `frontend/pub
 
 El fondo de las pantallas usa la imagen que aportó el usuario, `frontend/public/fondo-circuitos.png` (el archivo original estaba solo en Descargas; `frontend/dist/` no se versiona). `index.css` la pinta fija detrás de `#root`, con opacidad `--bgImage-opacity` definida en `tokens.css`: `0.1` en claro y `0.55` en oscuro. El contenedor de `Layout` es transparente para que el circuito se vea en los márgenes. El texto vive en paneles `bg-background/85` con borde. La barra de navegación es sticky y usa `bg-background/80` con `backdrop-blur`.
 
-La marca en el header es el texto CommandHub junto al icono `SquareTerminal` de `lucide-react` (ya instalado). Los iconos acompañan el texto existente; no reemplazan etiquetas. No se usa el logo de GitHub ni el paquete `@primer/primitives`. El acento sigue siendo el azul de los tokens.
+La marca en el header es el texto CommandHub junto al icono `SquareTerminal` de `lucide-react` (ya instalado). Los iconos acompañan el texto existente; no reemplazan etiquetas. Con sesión, «Mi cuenta» y «Salir» viven en un popover nativo (`.profile-menu`) abierto desde el botón «Perfil» (icono `User`) a la derecha del nav. No se usa el logo de GitHub ni el paquete `@primer/primitives`. El acento sigue siendo el azul de los tokens.
 
-Las pantallas entran con la animación `page-enter` (`--duration-base`, `--ease-out`). Hover, foco y la presión del botón usan `--duration-fast` (150 ms). `prefers-reduced-motion: reduce` anula el desplazamiento de entrada y el botón no escala. El comando se muestra con la clase `.snippet` (monoespacio, borde y superficie muted).
+Las pantallas entran con la animación `page-enter` (`--duration-base`, `--ease-out`). Hover, foco y la presión del botón usan `--duration-fast` (150 ms). `prefers-reduced-motion: reduce` anula el desplazamiento de entrada y el botón no escala. El comando se muestra con la clase `.snippet` (monoespacio, borde y superficie muted); en el listado, el botón Copiar va a la derecha dentro de ese contenedor.
 
 ## Preset de shadcn/ui acordado
 
@@ -68,7 +68,7 @@ En CSS se consumen con `var(...)`, por ejemplo:
 }
 ```
 
-En `index.css`, las clases de superficie son `.panel`, `.field`, `.field-icon`, `.snippet`, `.list-card`, `.nav-link`, `.back-link` y `.cancel-link`. Los campos de formulario usan `.field` en lugar de repetir la cadena de utilidades.
+En `index.css`, las clases de superficie son `.panel`, `.field`, `.field-icon`, `.snippet`, `.list-card`, `.nav-link`, `.profile-menu`, `.back-link` y `.cancel-link`. Los campos de formulario usan `.field` en lugar de repetir la cadena de utilidades.
 
 Se deben preferir esos tokens a valores visuales escritos directamente cuando exista un token adecuado. Cualquier decisión visual nueva debe agregarse en `tokens.css` (o documentarse aquí) antes de usarse en componentes.
 

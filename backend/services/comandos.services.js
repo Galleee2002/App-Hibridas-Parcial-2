@@ -30,6 +30,7 @@ function convertirComando(documento) {
         instruccion: documento.instruccion,
         descripcion: documento.descripcion,
         categoriaId: documento.categoriaId.toString(),
+        publico: Boolean(documento.publico),
     }
 }
 
@@ -97,6 +98,7 @@ export async function crearComando(datos, usuarioId) {
         descripcion: datos.descripcion,
         categoriaId: categoriaObjectId,
         usuarioId: usuarioObjectId,
+        publico: Boolean(datos.publico),
     }
     const resultado = await db.collection("comandos").insertOne(documento)
 
@@ -115,6 +117,7 @@ export async function actualizarComando(id, datos, usuarioId) {
                 instruccion: datos.instruccion,
                 descripcion: datos.descripcion,
                 categoriaId: categoriaObjectId,
+                publico: Boolean(datos.publico),
             },
         },
         { returnDocument: "after" },
