@@ -23,4 +23,5 @@ app.use(categoriasApiRoutes)
 app.use(comandosApiRoutes)
 app.use(publicosApiRoutes)
 
-app.listen(2026, () => console.log("Funcionando...."))
+const port = Number(process.env.PORT) || 2026
+app.listen(port, () => console.log("Funcionando...."))

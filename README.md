@@ -53,7 +53,7 @@ También: `pnpm --filter commandhub-frontend build` y `pnpm --filter commandhub-
 
 ## Backend (API REST)
 
-Punto de entrada Express alineado a la clase 26, con capas en `api/routes`, `api/controllers`, `services`, `middlewares` y `schemas`. Puerto `2026`. Las rutas de categorías y comandos, y el perfil, piden `Authorization: Bearer <token>`.
+Punto de entrada Express alineado a la clase 26, con capas en `api/routes`, `api/controllers`, `services`, `middlewares` y `schemas`. Puerto local `2026`; en hosting usa `PORT` si está definido. Las rutas de categorías y comandos, y el perfil, piden `Authorization: Bearer <token>`.
 
 Endpoints actuales:
 
@@ -86,7 +86,7 @@ cp backend/.env.example backend/.env
 pnpm --filter commandhub-backend dev
 ```
 
-También: `pnpm --filter commandhub-backend start`. Los scripts cargan `.env` con `node --env-file` y, en desarrollo, reinician con `node --watch`.
+También: `pnpm --filter commandhub-backend start` (usa las variables ya presentes en el entorno; no lee un archivo `.env`). En desarrollo, `dev` carga `backend/.env` con `node --env-file` y reinicia con `node --watch`.
 
 ## Dependencias aprobadas
 
